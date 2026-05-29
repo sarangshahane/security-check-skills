@@ -1,0 +1,34 @@
+{
+  "name": "security-check-skills",
+  "owner": {
+    "name": "Sarang Shahane",
+    "url": "https://github.com/sarangshahane"
+  },
+  "metadata": {
+    "description": "Defensive security skills for Claude Code — read-only forensic scans for supply-chain compromise and related developer-machine threats.",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "worm-compromise-check",
+      "source": "./",
+      "description": "Read-only forensic scan that detects Shai-Hulud-style npm/JS supply-chain worm compromise on macOS or Windows. Hunts IOC signatures, runtime artifacts, persistence, infected git repos, and the trigger session — produces a Markdown report and a personalised credentials-rotation checklist.",
+      "version": "1.0.0",
+      "author": {
+        "name": "Sarang Shahane"
+      },
+      "homepage": "https://github.com/sarangshahane/security-check-skills",
+      "license": "MIT",
+      "keywords": [
+        "security",
+        "forensics",
+        "supply-chain",
+        "npm",
+        "shai-hulud",
+        "worm",
+        "compromise-check",
+        "ioc"
+      ]
+    }
+  ]
+}

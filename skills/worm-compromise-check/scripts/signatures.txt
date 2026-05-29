@@ -1,0 +1,30 @@
+# Worm IOC patterns — POSIX Extended Regex (ERE) syntax.
+# Each line is a regex pattern. Lines starting with # are comments.
+# Scripts use `grep -E` against these, so all special characters must be escaped.
+#
+# DESIGN: use FAMILY-LEVEL patterns that catch any variant (current and future)
+# rather than hardcoding specific version strings. The worm bumps its version
+# number (9-4659, 9-5037, ...) but the structural fingerprints below stay constant.
+
+# ── Pattern 1: the version-key assignment ──────────────────────────────────────
+# Matches: global['!']='9-4659', global['!']='9-5037', global['!']='9-5079-2', etc.
+# Also catches the `_V` variant: global['_V']='A9-4659'
+# Supports single-hyphen (9-5037) AND multi-hyphen (9-5079-2, May 22 2026 wave)
+# version strings via the (-segment)+ repetition.
+# Quote style is either single OR double.
+global\[['\"]\![\"']\][[:space:]]*=[[:space:]]*['\"][A-Za-z0-9_]+(-[A-Za-z0-9_]+)+['\"]
+global\[['\"]_V[\"']\][[:space:]]*=[[:space:]]*['\"][A-Za-z0-9_]+(-[A-Za-z0-9_]+)+['\"]
+
+# ── Pattern 2: the obfuscated variable/function name ───────────────────────────
+# Matches: _$_1e42, _$_ac0e, _$_ac0, and any future _$_<3-8 hex chars>
+# This is the unique naming convention of the worm's shuffle decoder.
+_\$_[a-z0-9]{3,8}
+
+# ── Pattern 3: the unique shuffle-decoder function signature ───────────────────
+# The worm's decoder always starts with: var <name>=(function(l,e){var h=l.length;var g=[];
+# Variable names change (l/e, w/n/y/b, etc.) but the structure is invariant.
+=[[:space:]]*\(function[[:space:]]*\([a-z],[a-z]\)[[:space:]]*\{[[:space:]]*var [a-z]=[a-z]\.length;[[:space:]]*var [a-z]=\[\]
+
+# ── Pattern 4: the dropper filename added to .gitignore ────────────────────────
+# Matches a .gitignore line that adds `config.bat`. Always indicates dropper.
+^config\.bat$

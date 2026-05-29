@@ -1,0 +1,20 @@
+{
+  "name": "worm-compromise-check",
+  "version": "1.0.0",
+  "description": "Read-only forensic scan that detects Shai-Hulud-style npm/JS supply-chain worm compromise on macOS or Windows.",
+  "author": {
+    "name": "Sarang Shahane",
+    "url": "https://github.com/sarangshahane"
+  },
+  "homepage": "https://github.com/sarangshahane/security-check-skills",
+  "repository": "https://github.com/sarangshahane/security-check-skills",
+  "license": "MIT",
+  "keywords": [
+    "security",
+    "forensics",
+    "supply-chain",
+    "npm",
+    "shai-hulud",
+    "worm"
+  ]
+}
